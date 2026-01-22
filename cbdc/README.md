@@ -1,66 +1,281 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400"></a></p>
+# Database Schema Designer
 
-<p align="center">
-<a href="https://travis-ci.org/laravel/framework"><img src="https://travis-ci.org/laravel/framework.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A web-based database designer and schema management tool with visual schema design, SQL/CSV import/export, and AI-powered features.
 
-## About Laravel
+![Database Schema Designer](https://via.placeholder.com/800x400?text=Database+Schema+Designer)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Features
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Core Features
+- **Visual Schema Designer** - Drag-and-drop table design using React Flow
+- **Multi-Database Support** - MySQL, PostgreSQL, SQLite, SQL Server
+- **User Authentication** - Secure user accounts with Laravel Sanctum
+- **Multi-Tenant Projects** - Each user can have multiple schema projects
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Import/Export
+- **SQL Import** - Parse CREATE TABLE statements and import existing schemas
+- **CSV Import** - Generate schema from CSV files with AI-powered type inference
+- **SQL Export** - Generate database-specific SQL (MySQL, PostgreSQL, SQLite, SQL Server)
+- **JSON Export** - Export complete schema as JSON
+- **CSV Export** - Export table structure as CSV
+- **Laravel Migrations** - Generate Laravel migration files
 
-## Learning Laravel
+### AI-Powered Features
+- **Auto Relationship Detection** - Automatically detect potential foreign keys
+- **Data Type Inference** - Smart column type suggestions based on naming conventions
+- **Index Suggestions** - Get recommendations for optimal indexes
+- **Schema Normalization** - Suggestions for schema improvements
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Tech Stack
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 1500 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Backend
+- **Laravel 11** - PHP Framework
+- **Laravel Sanctum** - API Authentication
+- **MySQL/PostgreSQL** - Database
 
-## Laravel Sponsors
+### Frontend
+- **React 18** - UI Library
+- **React Flow** - Visual diagram editor
+- **TypeScript** - Type safety
+- **Tailwind CSS** - Styling
+- **Zustand** - State management
+- **React Query** - Data fetching
+- **Vite** - Build tool
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+## Installation
 
-### Premium Partners
+### Requirements
+- PHP 8.2+
+- Composer
+- Node.js 18+
+- MySQL 8.0+ or PostgreSQL 14+
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[CMS Max](https://www.cmsmax.com/)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
-- **[Romega Software](https://romegasoftware.com)**
+### Setup
 
-## Contributing
+1. **Clone the repository**
+```bash
+git clone <repository-url>
+cd cbdc
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+2. **Install PHP dependencies**
+```bash
+composer install
+```
 
-## Code of Conduct
+3. **Install Node.js dependencies**
+```bash
+npm install
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+4. **Configure environment**
+```bash
+cp .env.example .env
+php artisan key:generate
+```
 
-## Security Vulnerabilities
+5. **Configure database** in `.env`
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=schema_designer
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+6. **Run migrations**
+```bash
+php artisan migrate
+```
+
+7. **Build frontend assets**
+```bash
+npm run build
+```
+
+8. **Start the development server**
+```bash
+# Terminal 1 - Laravel
+php artisan serve
+
+# Terminal 2 - Vite (for development)
+npm run dev
+```
+
+## API Endpoints
+
+### Authentication
+- `POST /api/auth/register` - Register new user
+- `POST /api/auth/login` - Login
+- `POST /api/auth/logout` - Logout
+- `GET /api/auth/user` - Get current user
+
+### Projects
+- `GET /api/projects` - List projects
+- `POST /api/projects` - Create project
+- `GET /api/projects/{id}` - Get project with schema
+- `PUT /api/projects/{id}` - Update project
+- `DELETE /api/projects/{id}` - Delete project
+- `POST /api/projects/{id}/duplicate` - Duplicate project
+
+### Tables
+- `POST /api/tables` - Create table
+- `GET /api/tables/{id}` - Get table
+- `PUT /api/tables/{id}` - Update table
+- `DELETE /api/tables/{id}` - Delete table
+- `POST /api/tables/positions` - Update table positions
+
+### Columns
+- `POST /api/columns` - Create column
+- `POST /api/columns/batch` - Create multiple columns
+- `PUT /api/columns/{id}` - Update column
+- `DELETE /api/columns/{id}` - Delete column
+- `POST /api/columns/reorder` - Reorder columns
+
+### Relationships
+- `POST /api/relationships` - Create relationship
+- `PUT /api/relationships/{id}` - Update relationship
+- `DELETE /api/relationships/{id}` - Delete relationship
+
+### Import
+- `POST /api/import/sql` - Import SQL
+- `POST /api/import/sql/parse` - Parse SQL (preview)
+- `POST /api/import/csv` - Import CSV
+- `POST /api/import/csv/parse` - Parse CSV (preview)
+- `POST /api/import/json` - Import JSON schema
+
+### Export
+- `GET /api/export/projects/{id}/sql` - Export as SQL
+- `GET /api/export/projects/{id}/json` - Export as JSON
+- `GET /api/export/projects/{id}/csv` - Export as CSV
+- `GET /api/export/projects/{id}/laravel` - Export as Laravel migrations
+
+### AI Features
+- `GET /api/ai/projects/{id}/detect-relationships` - Detect relationships
+- `POST /api/ai/projects/{id}/apply-relationships` - Apply detected relationships
+- `POST /api/ai/infer-types` - Infer data types
+- `GET /api/ai/tables/{id}/suggest-indexes` - Suggest indexes
+- `GET /api/ai/projects/{id}/suggest-normalization` - Normalization suggestions
+
+## Database Schema
+
+```sql
+-- Projects
+CREATE TABLE projects (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    user_id BIGINT NOT NULL,
+    name VARCHAR(255) NOT NULL,
+    description TEXT,
+    database_type ENUM('mysql', 'postgresql', 'sqlite', 'sqlserver'),
+    settings JSON,
+    created_at TIMESTAMP,
+    updated_at TIMESTAMP,
+    deleted_at TIMESTAMP
+);
+
+-- Tables
+CREATE TABLE schema_tables (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    project_id BIGINT NOT NULL,
+    name VARCHAR(255) NOT NULL,
+    comment TEXT,
+    position JSON,
+    color VARCHAR(20),
+    created_at TIMESTAMP,
+    updated_at TIMESTAMP
+);
+
+-- Columns
+CREATE TABLE schema_columns (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    schema_table_id BIGINT NOT NULL,
+    name VARCHAR(255) NOT NULL,
+    type VARCHAR(50) NOT NULL,
+    length VARCHAR(20),
+    nullable BOOLEAN DEFAULT FALSE,
+    default_value VARCHAR(255),
+    is_primary_key BOOLEAN DEFAULT FALSE,
+    is_unique BOOLEAN DEFAULT FALSE,
+    is_auto_increment BOOLEAN DEFAULT FALSE,
+    is_unsigned BOOLEAN DEFAULT FALSE,
+    comment TEXT,
+    `order` INT DEFAULT 0,
+    created_at TIMESTAMP,
+    updated_at TIMESTAMP
+);
+
+-- Relationships
+CREATE TABLE schema_relationships (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    project_id BIGINT NOT NULL,
+    from_table_id BIGINT NOT NULL,
+    to_table_id BIGINT NOT NULL,
+    from_column_id BIGINT NOT NULL,
+    to_column_id BIGINT NOT NULL,
+    type ENUM('one-to-one', 'one-to-many', 'many-to-many'),
+    name VARCHAR(255),
+    on_delete ENUM('cascade', 'set null', 'restrict', 'no action'),
+    on_update ENUM('cascade', 'set null', 'restrict', 'no action'),
+    created_at TIMESTAMP,
+    updated_at TIMESTAMP
+);
+```
+
+## Configuration
+
+### AI Features (Optional)
+To enable AI-powered features, add your OpenAI API key to `.env`:
+```env
+OPENAI_API_KEY=your-api-key-here
+AI_PROVIDER=openai
+AI_MODEL=gpt-4o
+```
+
+### CORS
+Configure allowed origins in `config/cors.php` for production.
+
+### Sanctum
+Configure stateful domains in `.env`:
+```env
+SANCTUM_STATEFUL_DOMAINS=localhost,localhost:5173,your-domain.com
+```
+
+## Development
+
+### Running Tests
+```bash
+php artisan test
+```
+
+### Code Style
+```bash
+# PHP
+./vendor/bin/pint
+
+# TypeScript/JavaScript
+npm run lint
+```
+
+### Build for Production
+```bash
+npm run build
+php artisan config:cache
+php artisan route:cache
+```
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+MIT License - see LICENSE file for details.
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Run tests
+5. Submit a pull request
+
+## Support
+
+For issues and feature requests, please use the GitHub issue tracker.
